@@ -1,0 +1,266 @@
+@font-face {
+  font-family: "Yeseva One";
+  src: url("assets/fonts/YesevaOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("assets/fonts/NunitoSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #131313;
+}
+
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px 0 66px;
+}
+
+.projects {
+  --gold: #e3b873;
+  --heading: "Yeseva One", Georgia, serif;
+  display: grid;
+  width: min(1172px, 92%);
+  grid-template-columns: minmax(0, 442fr) minmax(0, 680fr);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    ".        links"
+    "intro    photo"
+    "facts    photo"
+    "controls photo";
+  column-gap: min(4vw, 50px);
+  color: #fff;
+  font: 14px/27px "Nunito Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.projects__intro {
+  grid-area: intro;
+}
+
+.projects h1,
+.projects dt,
+.projects__link {
+  color: var(--gold);
+  font-family: var(--heading);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.projects h1 {
+  margin: -2px 0 0;
+  font-size: 27px;
+  line-height: 37px;
+  letter-spacing: -0.07em;
+}
+
+.projects h1::after {
+  content: "";
+  display: inline-block;
+  width: 92px;
+  height: 1px;
+  margin-left: 38px;
+  vertical-align: 0.35em;
+  background: var(--gold);
+}
+
+.projects__intro p {
+  margin: 25px 0 0;
+  letter-spacing: -0.003em;
+}
+
+.projects__links {
+  grid-area: links;
+  display: flex;
+  gap: 61px;
+  margin-bottom: 45px;
+}
+
+.projects__link {
+  color: rgb(255 255 255 / 30%);
+  line-height: 19px;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+}
+
+.projects__link.is-active {
+  color: var(--gold);
+  border-bottom-color: currentColor;
+}
+
+.projects__photo {
+  grid-area: photo;
+  width: 100%;
+  max-width: 679px;
+  height: auto;
+  aspect-ratio: 679 / 482;
+  object-fit: cover;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 20%);
+}
+
+.projects__facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  row-gap: 34px;
+  margin: 48px 0 0;
+}
+
+.projects dt {
+  font-size: 18px;
+  line-height: 25px;
+}
+
+.projects dd {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.projects__controls {
+  grid-area: controls;
+  align-self: end;
+  display: flex;
+  gap: 20.5px;
+  margin: 28px 0 -16px 1px;
+}
+
+.projects__dots {
+  display: flex;
+}
+
+.projects__arrow,
+.projects__dot {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.projects__dot {
+  width: 27px;
+}
+
+.projects__dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.3;
+}
+
+.projects__dot.is-active::before {
+  opacity: 1;
+}
+
+.projects :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .projects__link:not(.is-active):hover {
+    color: #fff;
+  }
+
+  .projects__dot:not(.is-active):hover::before,
+  .projects__arrow:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 1250px) {
+  .projects__links {
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(12px, 1.15vw, 14px);
+  }
+
+  .projects__break {
+    display: none;
+  }
+
+  .projects__facts {
+    margin-top: 26px;
+    row-gap: 20px;
+  }
+
+  .projects dt {
+    font-size: 16px;
+  }
+
+  .projects__photo {
+    height: 100%;
+  }
+}
+
+@media (max-width: 920px) {
+  main {
+    padding: 36px 0;
+  }
+
+  .projects {
+    width: min(679px, 90%);
+    grid-template-columns: 100%;
+    grid-template-rows: auto;
+    grid-template-areas: "intro" "links" "photo" "controls" "facts";
+  }
+
+  .projects__intro p {
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+
+  .projects__links {
+    display: grid;
+    grid-template-columns: 1fr 0.68fr 1fr;
+    gap: min(2vw, 12px);
+    margin: 22px 0 16px;
+    font-size: clamp(10px, 3vw, 14px);
+    text-align: center;
+  }
+
+  .projects__link {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.4;
+    color: rgb(255 255 255 / 65%);
+  }
+
+  .projects__photo {
+    height: auto;
+  }
+
+  .projects__controls {
+    justify-self: center;
+    margin: 12px 0 0;
+  }
+
+  .projects__dot {
+    width: 36px;
+  }
+
+  .projects__facts {
+    margin-top: 18px;
+    grid-template-columns: 46% 1fr;
+  }
+
+  .projects dt {
+    font-size: clamp(14px, 3.8vw, 18px);
+  }
+}
